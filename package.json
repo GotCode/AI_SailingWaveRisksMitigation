@@ -1,0 +1,16 @@
+{
+  "name": "swrm-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-capable TypeScript PWA for catamaran wave, encounter-period, and surf-riding risk estimation.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/tests/acceptance.test.js",
+    "ci": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
