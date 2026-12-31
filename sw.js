@@ -1,4 +1,4 @@
-const CACHE_NAME = 'swrm-shell-v2';
+const CACHE_NAME = 'swrm-shell-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const SHELL_ASSETS = [
   './dist/src/heave.js',
   './dist/src/offline.js',
   './dist/src/physics.js',
+  './dist/src/pipeline.js',
+  './dist/src/simulator.js',
   './dist/src/sensors.js',
   './dist/src/storage.js',
   './dist/src/types.js',

@@ -20,6 +20,10 @@
     .media { display:grid; grid-template-columns:1fr; gap:8px; margin:12px 0; }
     video, canvas { width:100%; border-radius:8px; background:#050b11; }
     video { max-height:200px; object-fit:cover; }
+    select { background:#0f2233; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:8px; }
+    .aim { position:relative; }
+    .aim video { display:block; }
+    .aim::after { content:''; position:absolute; left:0; right:0; top:50%; border-top:1px dashed #fbbf24; }
     #statusReadout { font-family:ui-monospace,monospace; font-size:12px; background:#0f2233; padding:10px; border-radius:6px; border:1px solid #1e3a52; }
   </style>
 </head>
@@ -39,8 +43,12 @@
     <button id="exportGpxBtn" type="button" class="secondary">Export GPX</button>
     <button id="clearLogsBtn" type="button" class="secondary">Clear Logs</button>
   </div>
+  <div class="row">
+    <label>Test without a boat <select id="scenarioSelect"></select></label>
+    <button id="simulateBtn" type="button" class="secondary">Run simulation</button>
+  </div>
   <div class="media">
-    <video id="cameraFeed" playsinline muted></video>
+    <div class="aim"><video id="cameraFeed" playsinline muted></video></div>
     <canvas id="visionCanvas" style="display:none;"></canvas>
     <canvas id="swrmChart" style="height:260px;display:block;"></canvas>
   </div>
