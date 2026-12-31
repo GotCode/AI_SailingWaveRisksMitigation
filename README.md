@@ -63,11 +63,11 @@ Fixed in the code, with no screen to change them: length 13.4 m, beam 7.7 m, cam
 ## Current status
 Reviewed and partly fixed on 30 December 2026.
 
-**Fixed:** the TypeScript build, the wave height calculation, and the wave period in following seas (boat speed was counted twice). In simulation, measured Hs is within 10% of the true value for wave periods of 5 to 14 s.
+**Fixed:** the TypeScript build, the wave height calculation, and the wave period in following seas (boat speed was counted twice), and surf-riding scores on long waves (they were more than halved). All 14 tests pass. In simulation, measured Hs is within 10% of the true value for wave periods of 5 to 14 s.
 
 **Still open:**
 
-1. One of 14 tests fails: the surf-riding score is 35 in a case the test expects at least 50.
+1. Surf-riding is scored only above 65% of wave speed, which may be late.
 2. Slamming in a head sea is not scored, so a rough head sea can read **LOW**.
 3. Moving the phone by hand is counted as wave motion, which can raise Hs.
 4. The chart shows only the last few seconds.

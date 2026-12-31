@@ -13,7 +13,7 @@ npm ci
 npm run ci        # type check, build and test
 ```
 
-`npm run ci` currently reports one failing test (surf-riding score). The app is still built.
+All tests should pass.
 
 **Try it on the computer:**
 
@@ -115,7 +115,7 @@ The simulation sends one regular wave through the same height, period and risk c
 - **In a following sea the wave period is not certain.** Different waves can feel the same on board. The app assesses each and shows the highest risk, so it may read higher than the sea really is.
 - When the boat nearly keeps pace with the waves the motion is very slow, and the height and period may be read wrong. Do not trust the figures while surfing.
 - **Slamming in a head sea (waves from ahead) is not scored.**
-- **Surf-riding scored 0 in every simulated sea**, and reads lower than intended in one test case.
+- **Surf-riding warns only above 65% of wave speed**, so it scored 0 in every simulated sea. A boat may start to surf earlier than that: do not wait for the score.
 - The wave height measurement has not been checked against a real sea.
 - The advisory line can stay at "Maintain watch" even at MODERATE.
 - The chart shows only the last few seconds.

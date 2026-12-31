@@ -158,7 +158,8 @@ export function evaluateCatamaranRisk(
   const followingFactor = Math.max(0, Math.cos(chiRad));
   const speedRatio = speedAlongWaveKt / Math.max(1, cKt);
   const surfSpeedMatch = speedRatio >= 0.65 ? Math.min(1, (speedRatio - 0.5) * 1.6) : 0;
-  const surfLenMatch = lenRatio >= 0.6 && lenRatio <= 2.6 ? 1 : 0.45;
+  // Long waves can be surfed too; the steepness term already plays down long, gentle swell
+  const surfLenMatch = lenRatio >= 0.6 ? 1 : 0.45;
   const surfRidingScore = Math.min(
     100,
     Math.round(followingFactor * surfSpeedMatch * surfLenMatch * Math.min(1.4, steepness * 26) * 100)
